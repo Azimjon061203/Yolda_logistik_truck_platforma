@@ -1,0 +1,1 @@
+# Yolda_logistik_truck_platforma
