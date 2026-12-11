@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Logistika xarajatlari</title>
+
+    <link rel="icon" href="{% static 'favicon.ico' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<main id="app" class="page-shell">
+
+  <!-- =====================================================
+       LANGUAGE PAGE
+       Backend: this is a normal HTML block, no JS template.
+       ===================================================== -->
+  <section id="page-lang" class="page screen centered">
+    <div class="hero-mark">LT</div>
+    <h1 class="page-title" style="text-align:center" data-i18n="chooseLang">Tilni tanlang</h1>
+    <p class="page-sub" style="text-align:center" data-i18n="chooseLangSub">Ilova tilini tanlab davom eting</p>
+
+    <div class="lang-grid">
+      <div class="lang-card" data-lang="uz_latin" data-lang-label="uz_latin">
+        <div class="lc-title">O'zbekcha</div><div class="lc-sub">Lotin</div>
+      </div>
+      <div class="lang-card" data-lang="uz_cyrillic" data-lang-label="uz_cyrillic">
+        <div class="lc-title">Ўзбекча</div><div class="lc-sub">Кирилл</div>
+      </div>
+      <div class="lang-card" data-lang="ru" data-lang-label="ru">
+        <div class="lc-title">Русский</div><div class="lc-sub">Россия</div>
+      </div>
+      <div class="lang-card" data-lang="en" data-lang-label="en">
+        <div class="lc-title">English</div><div class="lc-sub">United States</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared topbar -->
+  <template id="topbar-template">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark" data-app-short>LT</div>
+        <div class="brand-name" data-app-name>Logistika xarajatlari</div>
+      </div>
+      <div class="lang-switch">
+        <button type="button" data-relang="uz_latin">UZ</button>
+        <button type="button" data-relang="uz_cyrillic">ЎЗ</button>
+        <button type="button" data-relang="ru">RU</button>
+        <button type="button" data-relang="en">EN</button>
+      </div>
+    </div>
+  </template>
+
+  <!-- =====================================================
+       LOGIN
+       ===================================================== -->
+  <section id="page-login" class="page">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark" data-app-short>LT</div>
+        <div class="brand-name" data-app-name>Logistika xarajatlari</div>
+      </div>
+      <div class="lang-switch">
+        <button type="button" data-relang="uz_latin">UZ</button>
+        <button type="button" data-relang="uz_cyrillic">ЎЗ</button>
+        <button type="button" data-relang="ru">RU</button>
+        <button type="button" data-relang="en">EN</button>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="role-toggle">
+        <button type="button" data-role="driver" data-i18n="roleDriver">HaLTovchi</button>
+        <button type="button" data-role="admin" data-i18n="roleAdmin">Admin</button>
+      </div>
+      <form method="POST" action="/api/auth/register/">
+        <h1 class="page-title" data-i18n="loginTitle">Tizimga kirish</h1>
+        <p class="page-sub" data-i18n="loginSub">Ma'lumotlaringizni kiriting</p>
+
+        <label class="field-label" data-i18n="fullName">Ism familiya</label>
+        <input class="field" id="in-name" name="name" data-i18n-placeholder="fullNamePh">
+
+        <label class="field-label" data-i18n="phone">Telefon raqam</label>
+        <input class="field" id="in-phone" name="phone" data-i18n-placeholder="phonePh">
+
+        <label class="field-label" data-i18n="confirmPhone">FoLTalanuvchi nomini</label>
+        <input class="field" id="in-username" name="username" data-i18n-placeholder="usernamePh">
+
+        <label class="field-label" data-i18n="password">Parol</label>
+        <input class="field" id="in-pass" type="password" name="password1" data-i18n-placeholder="passwordPh">
+
+        <label class="field-label" data-i18n="confirmPassword">Parolni qayta kiriting</label>
+        <input class="field" id="in-pass2" type="password" name="password1" data-i18n-placeholder="passwordPh">
+
+        <div class="err-msg" id="login-err"></div>
+        <button class="btn btn-primary" id="btn-login" data-i18n="loginBtn">Kirish</button>
+        <p id="driver-note" class="page-sub" style="margin-top:14px;text-align:center" data-i18n="assignedNote"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       DRIVER HOME
+       ===================================================== -->
+  <section id="page-home" class="page">
+    <div class="topbar">
+      <div class="brand"><div class="brand-mark" data-app-short>LT</div><div class="brand-name" data-app-name>Logistika xarajatlari</div></div>
+      <div class="lang-switch">
+        <button data-relang="uz_latin">UZ</button><button data-relang="uz_cyrillic">ЎЗ</button><button data-relang="ru">RU</button><button data-relang="en">EN</button>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="manifest">
+        <div class="plate-row">
+          <div class="plate"><div class="plate-label" data-i18n="cabin">Kabina</div><div class="plate-value" id="home-cabin">—</div></div>
+          <div class="plate"><div class="plate-label" data-i18n="trailer">Pritsep</div><div class="plate-value" id="home-trailer">—</div></div>
+        </div>
+
+        <div id="home-route-empty" class="route-empty" data-i18n="noRoute">Yo'nalish hali belgilanmagan</div>
+
+        <div id="home-route-content" hidden>
+          <div class="route-line">
+            <div class="route-dot"></div>
+            <div class="route-city" id="route-from-value">—</div>
+            <div class="route-track"></div>
+            <div class="route-city" id="route-to-value">—</div>
+            <div class="route-dot end"></div>
+          </div>
+          <div id="home-cargo" class="route-cargo">
+            <span class="k" data-i18n="cargoPrice">Yuk narxi</span>
+            <span class="v" id="home-cargo-price">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label" data-i18n="expenses">Harajatlar</div>
+      <div class="ledger">
+        <div class="ledger-row" data-open-cat="food"><div class="ledger-icon">🍱</div><div class="ledger-body"><div class="ledger-title" data-cat-title="food"></div><div class="ledger-sub" data-cat-sub="food"></div></div><div class="ledger-chev">›</div></div>
+        <div class="ledger-row" data-open-cat="fuel"><div class="ledger-icon">⛽</div><div class="ledger-body"><div class="ledger-title" data-cat-title="fuel"></div><div class="ledger-sub" data-cat-sub="fuel"></div></div><div class="ledger-chev">›</div></div>
+        <div class="ledger-row" data-open-cat="oils"><div class="ledger-icon">🛢️</div><div class="ledger-body"><div class="ledger-title" data-cat-title="oils"></div><div class="ledger-sub" data-cat-sub="oils"></div></div><div class="ledger-chev">›</div></div>
+        <div class="ledger-row" data-open-cat="phone"><div class="ledger-icon">📱</div><div class="ledger-body"><div class="ledger-title" data-cat-title="phone"></div><div class="ledger-sub" data-cat-sub="phone"></div></div><div class="ledger-chev">›</div></div>
+        <div class="ledger-row" data-open-cat="tires"><div class="ledger-icon">🛞</div><div class="ledger-body"><div class="ledger-title" data-cat-title="tires"></div><div class="ledger-sub" data-cat-sub="tires"></div></div><div class="ledger-chev">›</div></div>
+        <div class="ledger-row" data-open-cat="motor"><div class="ledger-icon">🔧</div><div class="ledger-body"><div class="ledger-title" data-cat-title="motor"></div><div class="ledger-sub" data-cat-sub="motor"></div></div><div class="ledger-chev">›</div></div>
+      </div>
+
+      <div id="home-total-section">
+        <div class="section-label" data-i18n="totalSpent">Jami sarflangan</div>
+        <div class="totals-strip" id="home-totals"></div>
+      </div>
+
+      <div class="section-label" data-i18n="recentExpenses">So'nggi harajatlar</div>
+      <div id="recent-expenses"></div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-nav="home"><span class="nav-ic">⌂</span><span data-i18n="home">Bosh sahifa</span></button>
+      <button class="nav-item" data-nav="route"><span class="nav-ic">🧭</span><span data-i18n="route">Yo'nalish</span></button>
+      <button class="nav-item" data-nav="contact"><span class="nav-ic">💬</span><span data-i18n="contact">Aloqa</span></button>
+      <button class="nav-item" data-nav="profile"><span class="nav-ic">👤</span><span data-i18n="profile">Profil</span></button>
+    </nav>
+  </section>
+
+  <!-- =====================================================
+       CATEGORY FORM — all category fields are HTML
+       ===================================================== -->
+  <section id="page-category" class="page">
+    <div class="topbar">
+      <div class="brand"><div class="brand-mark" data-app-short>LT</div><div class="brand-name" data-app-name>Logistika xarajatlari</div></div>
+    </div>
+    <div class="screen">
+      <div class="top-back" data-nav="home">‹ <span data-i18n="back">Orqaga</span></div>
+
+      <div class="form-header">
+        <div class="icon-badge" id="category-icon">💰</div>
+        <div><div id="category-title" style="font-weight:600;font-size:17px"></div><div id="category-sub" style="font-size:12.5px;color:var(--text-muted)"></div></div>
+      </div>
+
+      <label class="field-label" data-i18n="currency">Valyutani tanlang</label>
+      <div class="currency-tabs">
+        <button type="button" data-cur="UZS" data-i18n="som">So'm</button>
+        <button type="button" data-cur="RUB" data-i18n="rub">Rubl</button>
+        <button type="button" data-cur="USD" data-i18n="usd">Dollar</button>
+      </div>
+
+      <!-- FOOD -->
+      <div data-category-fields="food">
+        <label class="field-label" data-i18n="place">Manzil / shahar</label>
+        <input class="field" data-form="place" data-i18n-placeholder="placePh">
+        <label class="field-label" data-i18n="amount">Summa</label>
+        <input class="field" data-form="amount" inputmode="numeric" data-i18n-placeholder="amountPh">
+      </div>
+
+      <!-- FUEL -->
+      <div data-category-fields="fuel">
+        <div class="field-pair">
+          <div><label class="field-label" data-i18n="pricePerLiter">1 litr narxi</label><input class="field" data-form="pricePerLiter" inputmode="numeric" placeholder="0"></div>
+          <div><label class="field-label" data-i18n="totalLiters">Umumiy hajm (litr)</label><input class="field" data-form="totalLiters" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="calc-box"><span class="k" data-i18n="totalAmount">Jami summa</span><span class="v" id="category-calc">0</span></div>
+      </div>
+
+      <!-- OILS -->
+      <div data-category-fields="oils">
+        <label class="field-label" data-i18n="antifreeze">Antifriz</label>
+        <div class="field-pair">
+          <div><input class="field" data-form="afPrice" inputmode="numeric" data-i18n-placeholder="price"></div>
+          <div><input class="field" data-form="afLiters" inputmode="numeric" data-i18n-placeholder="liters"></div>
+        </div>
+        <label class="field-label" data-i18n="engineOil">Motor moyi</label>
+        <div class="field-pair">
+          <div><input class="field" data-form="oilPrice" inputmode="numeric" data-i18n-placeholder="price"></div>
+          <div><input class="field" data-form="oilLiters" inputmode="numeric" data-i18n-placeholder="liters"></div>
+        </div>
+        <div class="calc-box"><span class="k" data-i18n="totalAmount">Jami summa</span><span class="v" id="category-calc-oils">0</span></div>
+      </div>
+
+      <!-- PHONE -->
+      <div data-category-fields="phone">
+        <label class="field-label" data-i18n="amount">Summa</label>
+        <input class="field" data-form="amount" inputmode="numeric" data-i18n-placeholder="amountPh">
+      </div>
+
+      <!-- TIRES -->
+      <div data-category-fields="tires">
+        <div class="field-pair">
+          <div><label class="field-label" data-i18n="quantity">Soni (dona)</label><input class="field" data-form="qty" inputmode="numeric" placeholder="0"></div>
+          <div><label class="field-label" data-i18n="pricePerUnit">1 donasi narxi</label><input class="field" data-form="unitPrice" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="calc-box"><span class="k" data-i18n="totalAmount">Jami summa</span><span class="v" id="category-calc-tires">0</span></div>
+      </div>
+
+      <!-- MOTOR -->
+      <div data-category-fields="motor">
+        <label class="field-label" data-i18n="amount">Summa</label>
+        <input class="field" data-form="amount" inputmode="numeric" data-i18n-placeholder="amountPh">
+      </div>
+
+      <div class="err-msg show" id="form-err" style="display:none"></div>
+
+      <label class="field-label" data-i18n="receipt">Chek rasmi</label>
+      <div class="upload-box" id="upload-box">
+        <input type="file" accept="image/*" capture="environment" id="f-receipt">
+        <div id="category-preview" hidden><img class="upload-preview" alt="receipt"></div>
+        <div class="upload-icon">📷</div>
+        <div class="upload-text" data-i18n="uploadReceipt">Chekni yuklash</div>
+        <div class="upload-text" style="margin-top:2px;font-size:11.5px" data-i18n="takePhoto">Kamera yoki galereyadan tanlang</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-outline" data-nav="home" data-i18n="back">Orqaga</button>
+        <button class="btn btn-primary" id="btn-send-expense" data-i18n="send">Yuborish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       ROUTE
+       ===================================================== -->
+  <section id="page-route" class="page">
+    <div class="topbar"><div class="brand"><div class="brand-mark" data-app-short>LT</div><div class="brand-name" data-app-name>Logistika xarajatlari</div></div></div>
+    <div class="screen">
+      <h1 class="page-title" data-i18n="editRoute">Yo'nalishni belgilash</h1>
+      <p class="page-sub"><span data-i18n="routeFrom">Qayerdan</span> → <span data-i18n="routeTo">Qayerga</span></p>
+      <label class="field-label" data-i18n="routeFrom">Qayerdan</label>
+      <input class="field" id="r-from" data-i18n-placeholder="routeFrom">
+      <label class="field-label" data-i18n="routeTo">Qayerga</label>
+      <input class="field" id="r-to" data-i18n-placeholder="routeTo">
+      <label class="field-label" data-i18n="currency">Valyutani tanlang</label>
+      <div class="currency-tabs">
+        <button data-rcur="UZS" data-i18n="som">So'm</button><button data-rcur="RUB" data-i18n="rub">Rubl</button><button data-rcur="USD" data-i18n="usd">Dollar</button>
+      </div>
+      <label class="field-label" data-i18n="cargoPrice">Yuk narxi</label>
+      <input class="field" id="r-price" inputmode="numeric" data-i18n-placeholder="cargoPricePh">
+      <button class="btn btn-primary" id="btn-save-route" data-i18n="saveRoute">Saqlash</button>
+
+      <div class="section-label" data-i18n="location">Joriy joylashuv</div>
+      <div class="switch-row">
+        <div><div class="sr-label" data-i18n="locShareLabel">Joylashuvni jonli uzatish</div><div class="sr-sub" data-i18n="locShareSub"></div></div>
+        <label class="switch"><input type="checkbox" id="loc-toggle"><span class="slider"></span></label>
+      </div>
+      <div class="loc-card" id="location-card">
+        <div class="loc-pulse live">📍</div>
+        <div class="loc-coords" id="location-coords"></div>
+        <div class="loc-updated" id="location-updated"></div>
+      </div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item" data-nav="home"><span class="nav-ic">⌂</span><span data-i18n="home">Bosh sahifa</span></button>
+      <button class="nav-item active" data-nav="route"><span class="nav-ic">🧭</span><span data-i18n="route">Yo'nalish</span></button>
+      <button class="nav-item" data-nav="contact"><span class="nav-ic">💬</span><span data-i18n="contact">Aloqa</span></button>
+      <button class="nav-item" data-nav="profile"><span class="nav-ic">👤</span><span data-i18n="profile">Profil</span></button>
+    </nav>
+  </section>
+
+  <!-- =====================================================
+       CONTACT
+       ===================================================== -->
+  <section id="page-contact" class="page">
+    <div class="topbar"><div class="brand"><div class="brand-mark" data-app-short>LT</div><div class="brand-name" data-app-name>Logistika xarajatlari</div></div></div>
+    <div class="screen chat-wrap">
+      <h1 class="page-title" data-i18n="contact">Aloqa</h1>
+      <div class="contact-tabs">
+        <button data-contact-tab="admin" data-i18n="tabAdmin">Admin</button>
+        <button data-contact-tab="drivers" data-i18n="tabDrivers">HaLTovchilar</button>
+      </div>
+
+      <div id="contact-admin">
+        <div class="admin-card"><div class="avatar">A</div><div><div class="av">Admin</div><div class="ak" data-i18n="roleAdmin">Admin</div></div></div>
+        <div class="chat-msgs" id="admin-messages"></div>
+        <div class="chat-input-row"><input class="field" id="chat-input" data-i18n-placeholder="typeMessage"><button id="btn-chat-send">➤</button></div>
+      </div>
+
+      <div id="contact-drivers">
+        <p class="page-sub" data-i18n="driversSub">Boshqa haLTovchilar bilan bog'laning</p>
+        <div class="ledger" id="drivers-list"></div>
+      </div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item" data-nav="home"><span class="nav-ic">⌂</span><span data-i18n="home">Bosh sahifa</span></button>
+      <button class="nav-item" data-nav="route"><span class="nav-ic">🧭</span><span data-i18n="route">Yo'nalish</span></button>
+      <button class="nav-item active" data-nav="contact"><span class="nav-ic">💬</span><span data-i18n="contact">Aloqa</span></button>
+      <button class="nav-item" data-nav="profile"><span class="nav-ic">👤</span><span data-i18n="profile">Profil</span></button>
+    </nav>
+  </section>
+
+  <!-- DRIVER CHAT -->
+  <section id="page-driver-chat" class="page">
+    <div class="topbar"><div class="brand"><div class="brand-mark" data-app-short>LT</div><div class="brand-name" data-app-name>Logistika xarajatlari</div></div></div>
+    <div class="screen chat-wrap">
+      <div class="top-back" id="contact-back">‹ <span data-i18n="back">Orqaga</span></div>
+      <div class="admin-card"><div class="avatar" id="driver-chat-avatar">D</div><div><div class="av" id="driver-chat-name"></div><div class="ak" id="driver-chat-cabin"></div></div></div>
+      <div id="driver-chat-messages" class="chat-msgs"></div>
+      <div class="chat-input-row rich">
+        <input class="field" id="dchat-input" data-i18n-placeholder="typeMessageDriver">
+        <button class="chat-tool-btn" id="btn-rec-voice">🎤</button>
+        <button class="chat-tool-btn" id="btn-rec-video">🎥</button>
+        <button class="chat-tool-btn" id="btn-dchat-send">➤</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PROFILE
+       ===================================================== -->
+  <section id="page-profile" class="page">
+    <div class="topbar"><div class="brand"><div class="brand-mark" data-app-short>LT</div><div class="brand-name" data-app-name>Logistika xarajatlari</div></div></div>
+    <div class="screen">
+      <div class="profile-head">
+        <div class="avatar" id="profile-avatar">—</div>
+        <div><div id="profile-name" style="font-weight:600;font-size:16px"></div><div id="profile-phone" style="font-size:12.5px;color:var(--text-muted)"></div></div>
+      </div>
+
+      <div class="section-label" data-i18n="documents">Hujjatlar</div>
+      <div class="doc-row" id="doc-passport"><div class="dk">📘 <span data-i18n="passport">Pasport</span></div><div class="doc-status missing" id="passport-status"></div></div>
+      <input type="file" accept="image/*" id="up-passport" style="display:none">
+
+      <div class="doc-row" id="doc-license"><div class="dk">🪪 <span data-i18n="license">HaLTovchilik guvohnomasi</span></div><div class="doc-status missing" id="license-status"></div></div>
+      <input type="file" accept="image/*" id="up-license" style="display:none">
+
+      <div class="section-label" data-i18n="cargoInfo">Yuk ma'lumotlari</div>
+      <label class="field-label" data-i18n="cargoType">Yuk turi</label>
+      <input class="field" id="p-cargoType" data-i18n-placeholder="cargoType">
+      <label class="field-label" data-i18n="cargoWeight">Vazni (tonna)</label>
+      <input class="field" id="p-cargoWeight" inputmode="numeric" placeholder="0">
+      <button class="btn btn-outline" id="btn-save-profile" data-i18n="save">Saqlash</button>
+
+      <div class="section-label"><span data-i18n="cabin">Kabina</span> / <span data-i18n="trailer">Pritsep</span></div>
+      <div class="plate-row">
+        <div class="plate"><div class="plate-label" data-i18n="cabin">Kabina</div><div class="plate-value" id="profile-cabin">—</div></div>
+        <div class="plate"><div class="plate-label" data-i18n="trailer">Pritsep</div><div class="plate-value" id="profile-trailer">—</div></div>
+      </div>
+      <p class="page-sub" style="text-align:center" data-i18n="assignedNote"></p>
+      <button class="btn btn-danger" style="margin-top:20px" id="btn-logout" data-i18n="logout">Chiqish</button>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item" data-nav="home"><span class="nav-ic">⌂</span><span data-i18n="home">Bosh sahifa</span></button>
+      <button class="nav-item" data-nav="route"><span class="nav-ic">🧭</span><span data-i18n="route">Yo'nalish</span></button>
+      <button class="nav-item" data-nav="contact"><span class="nav-ic">💬</span><span data-i18n="contact">Aloqa</span></button>
+      <button class="nav-item active" data-nav="profile"><span class="nav-ic">👤</span><span data-i18n="profile">Profil</span></button>
+    </nav>
+  </section>
+
+  <!-- =====================================================
+       ADMIN LOG
+       ===================================================== -->
+  <section id="page-admin-log" class="page">
+    <div class="topbar"><div class="brand"><div class="brand-mark" data-app-short>LT</div><div class="brand-name" data-app-name>Logistika xarajatlari</div></div></div>
+    <div class="screen">
+      <h1 class="page-title" data-i18n="adminTitle">Admin panel</h1>
+      <p class="page-sub" data-i18n="adminSub"></p>
+      <div id="admin-expense-list"></div>
+      <button class="btn btn-outline" id="btn-goto-driver" style="margin-top:20px" data-i18n="switchToDriver">HaLTovchi rejimiga qaytish</button>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-nav="adminlog">📥 <span data-i18n="adminLogTab">Kirimlar</span></button>
+      <button class="nav-item" data-nav="adminassign">⚙️ <span data-i18n="adminAssignTab">Biriktirish</span></button>
+    </nav>
+  </section>
+
+  <!-- ADMIN ASSIGN -->
+  <section id="page-admin-assign" class="page">
+    <div class="topbar"><div class="brand"><div class="brand-mark" data-app-short>LT</div><div class="brand-name" data-app-name>Logistika xarajatlari</div></div></div>
+    <div class="screen">
+      <h1 class="page-title" data-i18n="assignTitle">HaLTovchini biriktirish</h1>
+      <p class="page-sub" data-i18n="assignSub"></p>
+      <label class="field-label" data-i18n="fullName">Ism familiya</label>
+      <input class="field" id="a-name" disabled style="opacity:.6">
+      <label class="field-label" data-i18n="cabin">Kabina</label>
+      <input class="field" id="a-cabin" placeholder="01 A 123 BC">
+      <label class="field-label" data-i18n="trailer">Pritsep</label>
+      <input class="field" id="a-trailer" placeholder="01 AB 1234">
+      <button class="btn btn-primary" id="btn-assign-save" data-i18n="assignSave">Biriktirish</button>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item" data-nav="adminlog">📥 <span data-i18n="adminLogTab">Kirimlar</span></button>
+      <button class="nav-item active" data-nav="adminassign">⚙️ <span data-i18n="adminAssignTab">Biriktirish</span></button>
+    </nav>
+  </section>
+
+</main>
+
+<div id="toast-holder"></div>
+<script src="{% static 'app.js' %}"></script>
+</body>
+</html>
